@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="goodvibes — Allan Kiptoo. Electrical Engineer, Video Editor and DJ.">
+<title>goodvibes — Allan Kiptoo</title>
+<style>
+:root{--bg:#05060b;--panel:rgba(13,16,28,.68);--line:rgba(255,255,255,.11);--text:#f5f7ff;--muted:#9aa3bd;--a:#7c5cff;--b:#00e5ff;--c:#ff3cac}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 20%,rgba(124,92,255,.18),transparent 28%),radial-gradient(circle at 85% 15%,rgba(0,229,255,.12),transparent 25%),radial-gradient(circle at 60% 80%,rgba(255,60,172,.09),transparent 25%);pointer-events:none;z-index:-2}
+canvas{position:fixed;inset:0;z-index:-1;opacity:.55}.noise{position:fixed;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 28px));z-index:10;padding:12px 16px;border:1px solid var(--line);border-radius:22px;background:rgba(5,6,11,.62);backdrop-filter:blur(22px);display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:-.06em;font-size:20px}.logo span{color:var(--b)}nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:13px}nav a:hover{color:#fff}
+main{width:min(1100px,calc(100% - 28px));margin:auto}.hero{min-height:100vh;display:grid;place-items:center;padding-top:90px}.hero-grid{width:100%;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px;background:rgba(255,255,255,.025)}.dot{width:7px;height:7px;border-radius:50%;background:var(--b);box-shadow:0 0 18px var(--b)}
+h1{font-size:clamp(64px,11vw,150px);line-height:.82;margin:25px 0;letter-spacing:-.09em}.gradient{background:linear-gradient(100deg,#fff 5%,#a9a0ff 40%,#00e5ff 75%,#ff5fc3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:clamp(18px,2.4vw,28px);color:#d8dced;max-width:680px;line-height:1.3}.muted{color:var(--muted)}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{padding:13px 18px;border-radius:13px;text-decoration:none;font-weight:750;font-size:13px;border:1px solid var(--line);color:#fff;background:rgba(255,255,255,.05)}.btn.primary{background:#fff;color:#05060b}.btn:hover{transform:translateY(-2px)}
+.orb-wrap{height:420px;display:grid;place-items:center}.orb{width:min(350px,72vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 2%,#9d8cff 8%,#4931bd 27%,#0d0b2c 58%,transparent 59%);box-shadow:0 0 60px rgba(124,92,255,.5),inset -25px -25px 70px #000;position:relative;animation:float 6s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-12%;border:1px solid rgba(0,229,255,.35);border-radius:50%;transform:rotate(25deg) scaleY(.3)}.orb:after{inset:-2%;transform:rotate(-35deg) scaleY(.48);border-color:rgba(255,60,172,.35)}@keyframes float{50%{transform:translateY(-14px) rotate(4deg)}}
+section{padding:110px 0}.section-label{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--b);margin-bottom:14px}.section-title{font-size:clamp(38px,6vw,72px);letter-spacing:-.06em;margin:0 0 35px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));min-height:220px;position:relative;overflow:hidden}.card:after{content:"";position:absolute;width:130px;height:130px;right:-50px;bottom:-50px;background:var(--a);filter:blur(50px);opacity:.2}.num{font-size:12px;color:var(--muted)}.card h3{font-size:24px;margin:50px 0 10px}.card p{color:var(--muted);line-height:1.7;font-size:14px}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}.bigquote{font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.05em;margin:0}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}.fact{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.fact small{display:block;color:var(--muted);margin-bottom:7px}.fact strong{font-size:15px}
+.contact{border:1px solid var(--line);border-radius:30px;padding:45px;background:linear-gradient(120deg,rgba(124,92,255,.15),rgba(0,229,255,.05));display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}.contact h2{font-size:clamp(38px,5vw,65px);margin:0;letter-spacing:-.06em}.contact p{color:var(--muted)}footer{padding:40px 0 60px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(25px);transition:.8s ease}.reveal.show{opacity:1;transform:none}
+@media(max-width:800px){.hero-grid,.about,.contact{grid-template-columns:1fr}.orb-wrap{height:300px}.cards{grid-template-columns:1fr}.hero{padding-top:120px}nav .links{display:none}.contact{padding:30px}footer{display:block}.facts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="noise"></div>
+<nav><div class="logo">good<span>vibes</span>.</div><div class="links"><a href="#about">ABOUT</a><a href="#craft">CRAFT</a><a href="#contact">CONTACT</a></div></nav>
+
+<main>
+<section class="hero">
+<div class="hero-grid">
+<div class="reveal">
+<div class="eyebrow"><i class="dot"></i> AVAILABLE FOR GOOD ENERGY</div>
+<h1><span class="gradient">goodvibes</span></h1>
+<p class="tagline">I'm <strong>Allan Kiptoo</strong> — an Electrical Engineer, Video Editor & DJ building, creating and curating experiences.</p>
+<div class="actions"><a class="btn primary" href="#contact">Let's connect ↗</a><a class="btn" href="#craft">Explore my world ↓</a></div>
+</div>
+<div class="orb-wrap reveal"><div class="orb"></div></div>
+</div>
+</section>
+
+<section id="about" class="reveal">
+<div class="section-label">01 / IDENTITY</div><div class="about">
+<div><h2 class="section-title">More than<br><span class="gradient">one frequency.</span></h2></div>
+<div><p class="bigquote">Engineering precision. Creative instinct. Musical energy.</p><p class="muted" style="line-height:1.8;margin-top:25px">I move between technical problem-solving and creative expression. Whether I'm working with systems, shaping visuals, or controlling the atmosphere behind the decks, the goal is simple: make it work, make it memorable.</p>
+<div class="facts"><div class="fact"><small>BASE</small><strong>Kenya 🇰🇪</strong></div><div class="fact"><small>FOCUS</small><strong>Tech × Creative</strong></div></div></div>
+</div>
+</section>
+
+<section id="craft" class="reveal">
+<div class="section-label">02 / THE CRAFT</div><h2 class="section-title">Three worlds.<br><span class="gradient">One vibe.</span></h2>
+<div class="cards">
+<div class="card"><div class="num">01 — SYSTEMS</div><h3>Electrical Engineering</h3><p>Technical thinking, systems, design and problem-solving with an eye for detail and reliability.</p></div>
+<div class="card"><div class="num">02 — VISUALS</div><h3>Video Editing</h3><p>Turning raw footage into stories, edits and visuals that have rhythm, movement and personality.</p></div>
+<div class="card"><div class="num">03 — SOUND</div><h3>DJ</h3><p>Curating sound, reading the room and connecting people through energy, transitions and good music.</p></div>
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="contact"><div><div class="section-label">03 / OPEN CHANNEL</div><h2>Let's make<br><span class="gradient">something.</span></h2><p>For collaborations, creative work, engineering opportunities or just good vibes.</p></div>
+<div class="actions"><a class="btn primary" href="mailto:kiptooallan88@gmail.com">Email me ↗</a><a class="btn" href="tel:0727095721">Call ↗</a></div></div>
+</section>
+</main>
+<footer><span>© 2026 goodvibes / Allan Kiptoo</span><span>ENGINEER • EDITOR • DJ</span></footer>
+<script>
+const c=document.getElementById('stars'),x=c.getContext('2d');let w,h,s=[];
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight;s=Array.from({length:Math.min(180,innerWidth/6)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.2,v:Math.random()*.25+.05}))}resize();addEventListener('resize',resize);
+function draw(){x.clearRect(0,0,w,h);for(const p of s){p.y+=p.v;if(p.y>h)p.y=0;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(180,210,255,.7)';x.fill()}requestAnimationFrame(draw)}draw();
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+</script>
+</body>
+</html>
